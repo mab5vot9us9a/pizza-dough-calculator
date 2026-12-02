@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { STYLES, type Style } from "$lib/dough";
+	import { STYLES, type Style } from "#lib/dough/index.ts";
 
 	import { ChevronRight, Pizza } from "@lucide/svelte";
 

@@ -1,6 +1,6 @@
-import { replaceState } from "$app/navigation";
+import { goto } from "$app/navigation";
 
-import { type Recipe, decodeRecipe } from "$lib/dough";
+import { type Recipe, decodeRecipe } from "#lib/dough/index.ts";
 
 /**
  * Where a Recipe lives between visits, and which one the app opens with.
@@ -67,12 +67,12 @@ export function showInUrl(encoded: string | null): void {
 	const url = new URL(location.href);
 	url.hash = encoded ?? "";
 
-	// SvelteKit's own `replaceState`, not the History API's: the router keeps its
-	// bookkeeping in the history entry's state and writing over it by hand breaks it. The
-	// app carries no page state of its own, so there is nothing to preserve. Nothing to
-	// resolve either — this is the current URL with a different fragment, not a route.
+	// A shallow `goto` through SvelteKit, not the History API's `replaceState`: the router
+	// keeps its bookkeeping in the history entry's state and writing over it by hand breaks
+	// it. The app carries no page state of its own, so there is nothing to preserve. Nothing
+	// to resolve either — this is the current URL with a different fragment, not a route.
 	// eslint-disable-next-line svelte/no-navigation-without-resolve
-	replaceState(url, {});
+	void goto(url, { shallow: true, replace: true });
 }
 
 function recipeInUrl(): Recipe | null {

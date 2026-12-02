@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { clockTimes, formatClockTime } from "$lib/bake-time";
-	import AdjustableValue from "$lib/components/AdjustableValue.svelte";
-	import RevertChip from "$lib/components/RevertChip.svelte";
-	import ShareLink from "$lib/components/ShareLink.svelte";
+	import { clockTimes, formatClockTime } from "#lib/bake-time.ts";
+	import AdjustableValue from "#lib/components/AdjustableValue.svelte";
+	import RevertChip from "#lib/components/RevertChip.svelte";
+	import ShareLink from "#lib/components/ShareLink.svelte";
 	import {
 		type DeviationField,
 		type Lock,
@@ -20,8 +20,8 @@
 		solve,
 		styleById,
 		withLock,
-	} from "$lib/dough";
-	import { formatGrams, formatHours, formatPercent } from "$lib/format";
+	} from "#lib/dough/index.ts";
+	import { formatGrams, formatHours, formatPercent } from "#lib/format.ts";
 
 	import { ChevronLeft, Lock as LockIcon, Minus, Plus, RotateCcw, X } from "@lucide/svelte";
 

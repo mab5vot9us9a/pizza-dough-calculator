@@ -1,7 +1,6 @@
-/// <reference lib="esnext" />
-/// <reference lib="webworker" />
-/// <reference types="@sveltejs/kit" />
-import { build, files, prerendered, version } from "$service-worker";
+import { version } from "$app/env";
+import { assets, immutable, prerendered } from "$app/manifest";
+import { self as worker } from "$app/service-worker";
 
 /**
  * Offline for the kitchen, per ADR-0006.
@@ -10,11 +9,9 @@ import { build, files, prerendered, version } from "$service-worker";
  * server behind it — so the whole build is precached on install and served from the cache,
  * with the network only as the fallback for anything unexpected.
  *
- * Registration is deliberately manual, in `$lib/pwa`, so that `pnpm dev` runs with no
+ * Registration is deliberately manual, in `#lib/pwa`, so that `pnpm dev` runs with no
  * service worker at all.
  */
-
-const worker = self as unknown as ServiceWorkerGlobalScope;
 
 /**
  * Named for the build, so a new deployment fills a fresh cache and drops the previous one
@@ -22,8 +19,18 @@ const worker = self as unknown as ServiceWorkerGlobalScope;
  */
 const CACHE = `pizza-calc-${version}`;
 
-/** The app itself, the contents of `static/`, and the prerendered page. */
-const PRECACHED = new Set([...build, ...files, ...prerendered]);
+/**
+ * The app itself, the contents of `static/`, and the prerendered page — as absolute
+ * pathnames, since the manifest lists them relative to the base path and `fetch` sees them
+ * absolute. The worker's scope is that base path: it is installed from the app's root.
+ *
+ * Not `resolve()` from `$app/paths`: it is typed for routes only, and these are files.
+ */
+const PRECACHED = new Set(
+	[...immutable, ...assets, ...prerendered].map(
+		(file) => new URL(file.path, worker.registration.scope).pathname
+	)
+);
 
 worker.addEventListener("install", (event) => {
 	// Take over as soon as this worker is ready rather than waiting for every tab holding

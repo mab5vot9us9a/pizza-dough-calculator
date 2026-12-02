@@ -1,5 +1,5 @@
 <script lang="ts">
-	import RevertChip from "$lib/components/RevertChip.svelte";
+	import RevertChip from "#lib/components/RevertChip.svelte";
 
 	/**
 	 * The one control for every adjustable number in the app.

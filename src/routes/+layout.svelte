@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from "svelte";
 
-	import { registerServiceWorker } from "$lib/pwa";
+	import { registerServiceWorker } from "#lib/pwa.ts";
 
 	import "./layout.css";
 

@@ -13,10 +13,10 @@ push to main
 
 ## Why an image rather than Coolify's static build pack
 
-The app is a PWA. `src/service-worker.ts` precaches the whole build under a `pizza-calc-<version>`
-cache and calls `skipWaiting()`, so a deploy replaces the cache on the next load — **but only if the
-browser re-fetches `index.html` and `service-worker.js`**. If those are long-cached, someone with
-the app on their home screen keeps the old version indefinitely.
+The app is a PWA. `src/service-worker/index.ts` precaches the whole build under a
+`pizza-calc-<version>` cache and calls `skipWaiting()`, so a deploy replaces the cache on the next
+load — **but only if the browser re-fetches `index.html` and `service-worker.js`**. If those are
+long-cached, someone with the app on their home screen keeps the old version indefinitely.
 
 So the hosting layer has to split cache headers: `/_app/immutable/*` immutable for a year (Vite
 content-hashes those filenames), everything else `no-cache`. `Caddyfile` is where that lives, and

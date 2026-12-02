@@ -1,5 +1,4 @@
-import { dev } from "$app/environment";
-import { base } from "$app/paths";
+import { dev } from "$app/env";
 
 /**
  * Installing the app, per ADR-0006.
@@ -19,6 +18,11 @@ export function registerServiceWorker(): void {
 	if (dev || !("serviceWorker" in navigator)) return;
 
 	// The browser checks for a newer worker on each full page load, and a newer one takes
-	// over immediately — see `skipWaiting` in the worker itself.
-	void navigator.serviceWorker.register(`${base}/service-worker.js`);
+	// over immediately — see `skipWaiting` in the worker itself. SvelteKit bundles it as an
+	// ES module, so it must be registered as one.
+	//
+	// Relative, as SvelteKit's own registration does: the app is one page at its root (a
+	// Recipe lives in the hash, not the path), so this always lands next to `index.html`.
+	// `resolve()` from `$app/paths` would add the base path, but it accepts routes only.
+	void navigator.serviceWorker.register("./service-worker.js", { type: "module" });
 }

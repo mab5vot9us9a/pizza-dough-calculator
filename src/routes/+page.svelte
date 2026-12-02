@@ -3,10 +3,10 @@
 
 	import { onMount } from "svelte";
 
-	import StylePicker from "$lib/components/StylePicker.svelte";
-	import Workbench from "$lib/components/Workbench.svelte";
-	import { type Recipe, type Style, encodeRecipe, recipeFromStyle } from "$lib/dough";
-	import { openingRecipe, rememberSession, showInUrl } from "$lib/session";
+	import StylePicker from "#lib/components/StylePicker.svelte";
+	import Workbench from "#lib/components/Workbench.svelte";
+	import { type Recipe, type Style, encodeRecipe, recipeFromStyle } from "#lib/dough/index.ts";
+	import { openingRecipe, rememberSession, showInUrl } from "#lib/session.ts";
 
 	/**
 	 * The two screens of the app, and the one Recipe they are about.
@@ -43,7 +43,12 @@
 	 */
 	let routerReady = $state(false);
 
-	afterNavigate(() => queueMicrotask(() => (routerReady = true)));
+	afterNavigate(({ shallow }) => {
+		// Our own writes to the URL are shallow navigations, and they only happen once the
+		// router is ready anyway.
+		if (shallow) return;
+		queueMicrotask(() => (routerReady = true));
+	});
 
 	// After hydration, not during it: the page is prerendered, and neither the hash
 	// nor localStorage exists when that HTML is built.

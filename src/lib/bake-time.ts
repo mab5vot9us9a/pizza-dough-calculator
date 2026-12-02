@@ -6,7 +6,7 @@
  * link is as true next week as it is today (ADR-0005). Nothing here belongs to the
  * dough module: the arithmetic is calendar, not fermentation.
  */
-import type { ProofSchedule } from "$lib/dough";
+import type { ProofSchedule } from "#lib/dough/index.ts";
 
 const MS_PER_HOUR = 60 * 60 * 1000;
 const MS_PER_MINUTE = 60 * 1000;

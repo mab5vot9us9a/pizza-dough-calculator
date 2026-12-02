@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { clockTimes, formatClockTime } from "$lib/bake-time";
-import type { ProofSchedule } from "$lib/dough";
+import { clockTimes, formatClockTime } from "#lib/bake-time.ts";
+import type { ProofSchedule } from "#lib/dough/index.ts";
 
 /** A Proof Schedule stated the way the tests read it: hours, at whatever temperature. */
 function schedule(bulk: number, cold: number, warmUp: number): ProofSchedule {

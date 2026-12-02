@@ -36,5 +36,5 @@ Two things not to "clean up" without reading ADR-0007 first:
 - **The Coolify resource is a Docker Image application, not Compose.** Only that build pack pulls on
   every redeploy.
 
-Changes to the build, the adapter config in `vite.config.ts`, or `src/service-worker.ts` should be
-checked against the local image verification steps at the end of `docs/deploy.md`.
+Changes to the build, the adapter config in `vite.config.ts`, or `src/service-worker/index.ts`
+should be checked against the local image verification steps at the end of `docs/deploy.md`.
