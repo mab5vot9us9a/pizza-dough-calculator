@@ -22,6 +22,9 @@ jobs:
 
   publish:
     needs: gate
+    # A manual run can be started from any branch, and whatever it builds becomes `latest`.
+    # Only main ships; a run from elsewhere still gets the gate, which is harmless.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -47,6 +50,9 @@ jobs:
         with:
           context: .
           push: true
+          # Always resolve the base images afresh, so a manual run is a real security
+          # rebuild that picks up a republished `caddy:2-alpine`, never a cached one.
+          pull: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha

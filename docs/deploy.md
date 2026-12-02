@@ -73,6 +73,22 @@ packages, and this package is public. The useful bound is "builds I might roll b
 package is ever made private, the same workflow becomes the thing keeping it inside the storage
 allowance.
 
+## Rebuilding for security updates
+
+When Coolify's security advisor flags the image, the fix is upstream: `caddy:2-alpine` is a moving
+tag that gets republished with patched Caddy and Alpine packages. To pick that up, go to **Actions →
+Deploy → Run workflow**, choose `main`, and run it. That is the full pipeline — gate, image build
+with `pull: true` so the base image is fetched afresh, push, Coolify redeploy.
+
+A manual run from any other branch runs the gate and stops; `publish` only runs on `main`.
+
+This refreshes the base image only. npm dependencies come from `pnpm-lock.yaml` and are a build-time
+concern anyway — the image ships static files, not `node_modules` — so updating them is a lockfile
+change, not a rebuild.
+
+A rebuild of the same commit re-publishes the same `sha-<short>` tag, now pointing at the patched
+image, so rolling back to it gets the patches too.
+
 ## Rolling back
 
 Every deploy also publishes an immutable `sha-<short>` tag. Coolify pulls `latest`, so to roll back,
